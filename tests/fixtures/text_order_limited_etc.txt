@@ -1,0 +1,61 @@
+MyInvestor
+
+Detalle de la orden
+
+Compra de acciones
+IE00B4ND3602
+26/03/2026, 10:08:24
+3.820,00 €
+50 títulos
+
+Instrumento
+Nombre del valor
+ISHARES PHYSICAL GOLD ETC
+ISIN
+IE00B4ND3602
+Divisa de cotización
+EUR
+Mercado
+XETRA
+
+Datos de la orden
+Referencia de la orden
+202603260064014
+Estado
+Finalizada
+Orden
+Compra
+Tipo
+Limitada
+Fecha de la orden
+26/03/2026, 10:08:24
+Vigente hasta
+27/03/2026
+Títulos
+50
+Precio límite
+76,40 €
+Importe estimado en divisa
+3.820,00 €
+
+Datos de la operación
+Fecha de ejecución
+26/03/2026, 10:08:25
+Precio límite
+74,38 €
+Títulos
+50
+Importe bruto en divisa
+3.719,25 €
+Comisión por compra venta (0,12 %)
+4,46
+Cánones y otros costes
+0
+Importe neto en divisa
+3.723,71 €
+Tipo de cambio
+1
+Importe neto
+3.723,71 €
+
+Reutilizar esta orden

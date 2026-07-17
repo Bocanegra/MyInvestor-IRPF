@@ -1,0 +1,198 @@
+MyInvestor
+
+Ocultar
+
+Ayuda
+
+Yo
+
+Inicio
+
+Explorar
+
+Actividad
+Mi ahorro e inversión
+·Acciones y ETF
+Mis acciones y ETF
+LA
+Yo
+Valor de mercado
+17.863,83 €
+Detalle de cuenta
+
+Acciones y ETF (5)
+
+Órdenes
+
+Eventos
+
+Hace 3 días
+
+Compra rv contado de GX SPX COVERED CALL UCITS
+Finalizada
+350 títulos
+
+05/06/2026
+
+Venta rv contado de WT WTI CRUDE 3X DAILY SHORT
+Finalizada
+800 títulos
+
+01/06/2026
+
+Compra rv contado de ALTC ACQUISITION CORP-CL A
+Finalizada
+30 títulos
+
+26/05/2026
+
+Compra rv contado de VANECK QUANTUM COMPUTING ETF
+Finalizada
+50 títulos
+
+18/05/2026
+
+Compra rv contado de WT WTI CRUDE 3X DAILY SHORT
+Finalizada
+800 títulos
+
+Detalle de la orden
+
+Compra de acciones
+XS2819844387
+18/05/2026, 10:25:24
+-
+800 títulos
+Cuenta
+Cuenta ¿Desde dónde?
+**** 9954/Mi Cuenta MyInvestor
+Titular
+Yo
+Divisa
+EUR
+Ordenante
+Yo
+Instrumento
+Nombre del valor
+WT WTI CRUDE 3X DAILY SHORT
+ISIN
+XS2819844387
+Divisa de cotización
+EUR
+Mercado
+CONT. ITALIANO
+Datos de la orden
+Referencia de la orden
+202605180045807
+Estado
+Finalizada
+Orden
+Compra
+Tipo
+Mejor de mercado
+Fecha de la orden
+18/05/2026, 10:25:24
+Vigente hasta
+19/05/2026
+Títulos
+800
+Precio
+1,22 €
+Importe estimado en divisa
+-
+Datos de la operación
+Fecha de ejecución
+18/05/2026, 10:25:25
+Precio
+1,22 €
+Títulos
+800
+Importe bruto en divisa
+976,80 €
+Comisión por compra venta (0,12 %)
+1,17
+Cánones y otros costes
+0
+Importe neto en divisa
+977,97 €
+Tipo de cambio
+1
+Importe neto
+977,97 €
+
+Reutilizar esta orden
+07/05/2026
+
+Venta rv contado de WT WTI CRUDE 3X DAILY SHORT
+Finalizada
+700 títulos
+
+30/04/2026
+
+Compra rv contado de WT WTI CRUDE 3X DAILY SHORT
+Finalizada
+700 títulos
+
+26/03/2026
+
+Compra rv contado de ISHARES PHYSICAL GOLD ETC
+Finalizada
+50 títulos
+
+24/03/2026
+
+Compra rv contado de FUTURE OF DEFENCE UCITS ETF
+Finalizada
+250 títulos
+
+21/02/2026
+
+Compra rv contado de VANECK QUANTUM COMPUTING ETF
+Finalizada
+100 títulos
+
+
+Evolución
+
+Productos
+Evolución de mis acciones y ETF
+Importes en EUR a 12/07/2026
+
+1M
+
+3M
+
+6M
+
+2026
+
+1A
+
+Todo
+18mil
+12mil
+6mil
+0
+24 feb
+30 mar
+04 may
+07 jun
+12 jul
+
+GX SPX COVERED CALL UCITS
+
+FUTURE OF DEFENCE UCITS ETF
+
+VANECK QUANTUM COMPUTING ETF
+
+ISHARES PHYSICAL GOLD ETC
+
+ALTC ACQUISITION CORP-CL A
+¿Qué quieres hacer?
+Buscar acciones y/o ETF
+
+Traer acciones desde otra entidad
+
+© 2026 MyInvestor. Todos los derechos reservados.
+
+

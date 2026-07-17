@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IRPF Inversiones 0.5.0</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="vendor/decimal.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-mark">I</div>
+        <div><strong>IRPF</strong><span>Inversiones</span></div>
+        <span class="version-badge">v0.5.0</span>
+      </div>
+      <nav id="main-nav">
+        <button class="nav-item active" data-view="summary">Resumen</button>
+        <button class="nav-item" data-view="operations">Operaciones</button>
+        <button class="nav-item" data-view="fiscal">Fiscalidad</button>
+        <button class="nav-item" data-view="gmail">Importación de datos</button>
+        <button class="nav-item" data-view="data">Datos</button>
+      </nav>
+      <div class="sidebar-foot"><span id="save-status">Datos cargados</span><small>Versión 0.5.0</small></div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar glass">
+        <div class="topbar-title"><h1 id="view-title">Resumen</h1><p id="view-subtitle">Situación de la cartera y resultados realizados.</p></div>
+        <div class="topbar-actions">
+          <div class="portfolio-switcher" aria-label="Selección de cartera">
+            <label for="portfolio-select">Cartera</label>
+            <select id="portfolio-select"></select>
+            <button id="new-portfolio" class="secondary" type="button">+ Nueva</button>
+            <button id="delete-portfolio" class="danger" type="button">Eliminar</button>
+          </div>
+          <button id="new-operation" class="primary">Nueva operación</button>
+        </div>
+      </header>
+
+      <section id="view-summary" class="view active">
+        <div id="summary-cards" class="metric-grid"></div>
+        <div class="grid-two">
+          <article class="card glass"><div class="card-head"><h2>Ganancias y pérdidas por año</h2></div><div class="chart-box"><canvas id="annual-chart"></canvas></div></article>
+          <article class="card glass"><div class="card-head"><h2>Compras y ventas</h2></div><div class="chart-box"><canvas id="flow-chart"></canvas></div></article>
+        </div>
+        <article class="card glass"><div class="card-head"><h2>Posiciones abiertas</h2></div><div id="positions-summary" class="table-wrap"></div></article>
+      </section>
+
+      <section id="view-operations" class="view">
+        <article class="card glass">
+          <div class="toolbar">
+            <input id="operation-search" type="search" placeholder="Buscar por activo, ISIN o referencia">
+            <select id="operation-type-filter"><option value="">Todas</option><option>COMPRA</option><option>VENTA</option></select>
+            <select id="operation-year-filter"><option value="">Todos los años</option></select>
+            <button id="show-trash" class="secondary">Papelera</button>
+          </div>
+          <div id="operations-table" class="table-wrap"></div>
+        </article>
+      </section>
+
+      <section id="view-fiscal" class="view">
+        <div class="toolbar compact">
+          <select id="fiscal-year"></select>
+          <button id="print-fiscal" class="secondary">Imprimir / PDF</button>
+        </div>
+        <article id="tax-guidance" class="card glass tax-guidance"></article>
+        <div id="fiscal-cards" class="metric-grid"></div>
+        <article class="card glass"><div class="card-head"><h2>Ventas y asignación FIFO</h2><span class="info">Cálculo orientativo; las recompras se marcan para revisión.</span></div><div id="fiscal-table" class="table-wrap"></div></article>
+      </section>
+
+      <section id="view-gmail" class="view">
+        <article class="card glass import-intro">
+          <div class="card-head"><div><h2>Importación de operaciones de MyInvestor</h2><p class="hint">Elige un único método para cada lote. La aplicación identifica operaciones repetidas por referencia y también por una huella de ejecución: tipo, ISIN, fecha/hora, títulos, divisa e importes.</p></div><span class="badge warn">Un método cada vez</span></div>
+          <div class="import-methods" role="tablist" aria-label="Método de importación">
+            <button class="import-method active" type="button" data-import-method="eml" role="tab" aria-selected="true">Archivos .eml</button>
+            <button class="import-method" type="button" data-import-method="text" role="tab" aria-selected="false">Texto de una orden</button>
+            <button class="import-method" type="button" data-import-method="google" role="tab" aria-selected="false">Gmail con Google Cloud</button>
+          </div>
+          <div class="import-destination">Destino de la importación: <strong id="import-portfolio-name">—</strong></div>
+        </article>
+
+        <article id="import-panel-eml" class="card glass import-panel">
+          <div class="card-head"><div><h2>Importar archivos .eml</h2><p class="hint">Descarga los mensajes desde Gmail y selecciónalos aquí. Puedes cargar varios correos a la vez.</p></div></div>
+          <label id="eml-dropzone" class="eml-dropzone">
+            <strong>Arrastra aquí los archivos .eml</strong>
+            <span>o pulsa para seleccionarlos</span>
+            <input id="import-eml" type="file" accept=".eml,message/rfc822" multiple>
+          </label>
+        </article>
+
+        <article id="import-panel-text" class="card glass import-panel hidden">
+          <div class="card-head"><div><h2>Importar texto copiado de MyInvestor</h2><p class="hint">Abre el detalle de una orden finalizada, copia todo el texto visible y pégalo debajo. Procesa una orden detallada cada vez.</p></div></div>
+          <label class="text-import-label">Texto de la orden
+            <textarea id="myinvestor-text" rows="16" placeholder="Pega aquí el texto completo del detalle de la orden…"></textarea>
+          </label>
+          <div class="button-row import-text-actions">
+            <label class="file-button secondary">Cargar archivo .txt<input id="import-text-file" type="file" accept=".txt,text/plain"></label>
+            <button id="clear-import-text" class="secondary" type="button">Limpiar</button>
+            <button id="analyze-import-text" class="primary" type="button">Analizar texto</button>
+          </div>
+        </article>
+
+        <article id="import-panel-google" class="card glass import-panel hidden">
+          <div class="card-head"><div><h2>Conexión directa con Gmail</h2><p class="hint">Configura un Client ID OAuth 2.0 de una aplicación web en Google Cloud. La aplicación solicitará permiso para leer y etiquetar las confirmaciones procesadas.</p></div></div>
+          <div class="grid-two gmail-grid">
+            <div>
+              <label>Client ID de Google<input id="google-client-id" type="text" placeholder="…apps.googleusercontent.com"></label>
+              <div class="button-row"><button id="save-google-config" class="secondary" type="button">Guardar configuración</button><button id="connect-gmail" class="secondary" type="button">Conectar con Gmail</button></div>
+              <div id="gmail-state" class="status-line">No conectado</div>
+            </div>
+            <div>
+              <p class="hint">Busca confirmaciones de MyInvestor que todavía no tengan la etiqueta IRPF. Tras importarlas, la aplicación les aplica una etiqueta propia de la cartera activa para evitar reprocesarlas dentro de ella.</p>
+              <button id="sync-gmail" class="secondary wide" type="button" disabled>Buscar operaciones en Gmail</button>
+            </div>
+          </div>
+        </article>
+
+        <div id="sync-progress" class="status-line import-status">Selecciona un método de importación.</div>
+        <article id="gmail-preview-card" class="card glass hidden"><div class="card-head"><h2>Vista previa de importación</h2><button id="import-preview" class="primary" type="button">Importar / actualizar</button></div><div id="gmail-preview" class="table-wrap"></div></article>
+      </section>
+
+      <section id="view-data" class="view">
+        <div class="grid-two">
+          <article class="card glass"><div class="card-head"><h2>Importar y exportar</h2></div>
+            <div class="stack-buttons"><button id="export-json" class="secondary">Exportar JSON</button><label class="file-button secondary">Importar JSON<input id="import-json" type="file" accept="application/json"></label><button id="export-operations-csv" class="secondary">Exportar operaciones CSV</button><button id="export-fifo-csv" class="secondary">Exportar detalle FIFO CSV</button></div>
+          </article>
+          <article class="card glass"><div class="card-head"><div><h2>Copias de seguridad</h2><p class="hint">Cartera: <strong id="backup-portfolio-name">—</strong></p></div><button id="refresh-backups" class="ghost">Actualizar</button></div><div id="backup-list"></div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="operation-dialog" class="modal glass">
+    <form id="operation-form" method="dialog">
+      <div class="modal-head"><div><h2 id="operation-form-title">Nueva operación</h2><p>Los campos con * son obligatorios para los cálculos.</p></div><button type="button" class="icon-button" data-close-dialog>×</button></div>
+      <input id="op-id" type="hidden">
+      <div class="form-grid">
+        <label>Operación *<select id="op-type" required><option>COMPRA</option><option>VENTA</option></select></label>
+        <label>Estado *<select id="op-status"><option>CONFIRMADA</option><option>BORRADOR</option></select></label>
+        <label>Fecha operación *<input id="op-date" type="date" required></label>
+        <label>Fecha valor<input id="op-value-date" type="date"></label>
+        <label class="span-two">Nombre del activo *<input id="op-name" required></label>
+        <label>ISIN *<input id="op-isin" maxlength="14" required></label>
+        <label>Ticker<input id="op-ticker"></label>
+        <label>Tipo de activo *<select id="op-asset-type"><option>ACCION</option><option>ETF</option><option>ETC</option><option>ETN</option><option>OTRO_ETP</option><option>PENDIENTE</option></select></label>
+        <label>Mercado<input id="op-market"></label>
+        <label>Cantidad *<input id="op-quantity" inputmode="decimal" required></label>
+        <label>Precio unitario *<input id="op-price" inputmode="decimal" required></label>
+        <label>Divisa *<select id="op-currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option></select></label>
+        <label>Importe bruto<input id="op-gross" inputmode="decimal" placeholder="Se calcula si queda vacío"></label>
+        <label>Comisión<input id="op-commission" inputmode="decimal" value="0"></label>
+        <label>Otros gastos<input id="op-expenses" inputmode="decimal" value="0"></label>
+        <label>Tasas e impuestos<input id="op-taxes" inputmode="decimal" value="0"></label>
+        <label>Importe neto<input id="op-net" inputmode="decimal" placeholder="Se calcula si queda vacío"></label>
+        <label class="span-two">Contravalor neto en EUR<input id="op-fiscal-net" inputmode="decimal" placeholder="Obligatorio cuando la divisa no es EUR"></label>
+        <label class="span-two">Notas<textarea id="op-notes" rows="3"></textarea></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary" data-close-dialog>Cancelar</button><button type="submit" class="primary">Guardar operación</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="quote-dialog" class="modal glass quote-modal">
+    <div class="modal-head">
+      <div><h2 id="quote-dialog-title">Cotización</h2><p id="quote-dialog-subtitle">Configura la correspondencia del instrumento en TradingView.</p></div>
+      <button type="button" class="icon-button" data-close-quote>×</button>
+    </div>
+    <form id="quote-form" class="quote-form">
+      <input id="quote-isin" type="hidden">
+      <div class="quote-config-row">
+        <label>Símbolo de TradingView
+          <input id="quote-symbol" type="text" autocomplete="off" placeholder="Ej.: QUTM o XETR:QUTM" required>
+        </label>
+        <button id="use-quote-suggestion" class="secondary quote-suggestion hidden" type="button"></button>
+        <button id="use-simple-quote-suggestion" class="secondary quote-suggestion hidden" type="button"></button>
+        <button class="primary" type="submit">Guardar y mostrar</button>
+      </div>
+      <p id="quote-symbol-help" class="hint">Puedes usar BOLSA:SÍMBOLO o solo el ticker. Los alias habituales, como XTR, se normalizan automáticamente a XETR.</p>
+    </form>
+    <div class="quote-toolbar">
+      <a id="open-tradingview" class="secondary quote-link hidden" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">Abrir en TradingView</a>
+      <button id="refresh-quote" class="secondary hidden" type="button">Recargar</button>
+      <button id="remove-quote" class="danger hidden" type="button">Eliminar asociación</button>
+    </div>
+    <div id="quote-status" class="status-line">Configura un símbolo para consultar la cotización.</div>
+    <div id="tradingview-widget" class="quote-widget"><div class="quote-widget-empty">La cotización se cargará aquí.</div></div>
+    <p class="quote-disclaimer">Información de mercado proporcionada por TradingView. Requiere conexión a Internet, puede mostrarse con retraso y no modifica los cálculos fiscales.</p>
+  </dialog>
+
+  <dialog id="portfolio-dialog" class="modal glass small-modal">
+    <form id="portfolio-form">
+      <input id="portfolio-dialog-mode" type="hidden" value="create">
+      <div class="modal-head">
+        <div><h2 id="portfolio-dialog-title">Nueva cartera</h2><p id="portfolio-dialog-description">Introduce un nombre para identificarla.</p></div>
+        <button type="button" class="icon-button" data-close-portfolio>×</button>
+      </div>
+      <label class="portfolio-form-label" for="portfolio-name-input"><span id="portfolio-name-label">Nombre de la cartera</span>
+        <input id="portfolio-name-input" type="text" maxlength="80" autocomplete="off" required>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="secondary" data-close-portfolio>Cancelar</button>
+        <button id="portfolio-dialog-submit" type="submit" class="primary">Crear cartera</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="trash-dialog" class="modal glass small-modal"><div class="modal-head"><h2>Papelera</h2><button type="button" class="icon-button" data-close-trash>×</button></div><div id="trash-list"></div><div class="modal-actions"><button id="empty-trash" class="danger">Vaciar papelera</button><button class="secondary" data-close-trash>Cerrar</button></div></dialog>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

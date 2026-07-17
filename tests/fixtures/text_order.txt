@@ -1,0 +1,51 @@
+MyInvestor
+Detalle de la orden
+Venta de acciones
+XS2819844387
+05/06/2026, 09:38:09
+Instrumento
+Nombre del valor
+WT WTI CRUDE 3X DAILY SHORT
+ISIN
+XS2819844387
+Divisa de cotización
+EUR
+Mercado
+CONT. ITALIANO
+Datos de la orden
+Referencia de la orden
+202606050073661
+Estado
+Finalizada
+Orden
+Venta
+Tipo
+Mejor de mercado
+Fecha de la orden
+05/06/2026, 09:38:09
+Vigente hasta
+08/06/2026
+Títulos
+800
+Precio
+1,47 €
+Datos de la operación
+Fecha de ejecución
+05/06/2026, 09:38:09
+Precio
+1,47 €
+Títulos
+800
+Importe bruto en divisa
+1.172,80 €
+Comisión por compra venta (0,12 %)
+1,41
+Cánones y otros costes
+0
+Importe neto en divisa
+1.171,39 €
+Tipo de cambio
+1
+Importe neto
+1.171,39 €
+Reutilizar esta orden

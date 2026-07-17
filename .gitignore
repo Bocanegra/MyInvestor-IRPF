@@ -1,0 +1,96 @@
+# -----------------------------------------------------------------------------
+# IRPF Inversiones - datos locales y privados
+# -----------------------------------------------------------------------------
+
+# Datos fiscales, carteras, auditoría y configuración de cotizaciones.
+# La aplicación recrea estas carpetas y ficheros automáticamente.
+/data/
+
+# Copias de seguridad y ficheros rechazados.
+/backups/
+
+# Configuración local (incluye el Client ID de Google/Gmail si se configura).
+/config/*.json
+!/config/*.example.json
+!/config/example*.json
+
+# Correos importados: pueden contener datos personales y financieros.
+*.eml
+!tests/fixtures/*.example.eml
+
+# Credenciales o tokens que pudieran añadirse en el futuro.
+client_secret*.json
+credentials*.json
+token*.json
+
+# Variables de entorno.
+.env
+.env.*
+!.env.example
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+
+# -----------------------------------------------------------------------------
+# JavaScript / herramientas de desarrollo
+# -----------------------------------------------------------------------------
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+
+# -----------------------------------------------------------------------------
+# Logs, temporales y artefactos generados
+# -----------------------------------------------------------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.swp
+*.swo
+*~
+
+/dist/
+/build/
+/exports/
+/exportaciones/
+IRPF-Inversiones-v*.zip
+
+# -----------------------------------------------------------------------------
+# Editores e IDE
+# -----------------------------------------------------------------------------
+.vscode/
+.idea/
+*.iml
+
+# -----------------------------------------------------------------------------
+# Sistema operativo
+# -----------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
